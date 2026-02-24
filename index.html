@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>户型评分台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Serif+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-left"></div>
+    <div class="bg-glow bg-glow-right"></div>
+
+    <main class="app">
+      <section class="panel controls-panel">
+        <header class="panel-header">
+          <p class="tag">Space Tuner</p>
+          <h1>房间参数调节</h1>
+          <p class="subtitle">拖动滑块，实时观察模型变化、总分和建议分析。</p>
+        </header>
+
+        <div class="controls" id="controls"></div>
+      </section>
+
+      <section class="panel model-panel">
+        <div class="model-wrap">
+          <div class="score-card">
+            <p class="score-label">整体分数</p>
+            <p class="score-value"><span id="totalScore">0</span><small>/100</small></p>
+            <p class="score-level" id="scoreLevel">评估中</p>
+          </div>
+
+          <div class="model-stage" id="modelStage"></div>
+
+          <article class="analysis" id="analysis"></article>
+        </div>
+      </section>
+    </main>
+
+    <template id="sliderTemplate">
+      <label class="slider-row">
+        <div class="slider-head">
+          <span class="slider-name"></span>
+          <span class="slider-value"></span>
+        </div>
+        <input class="slider-input" type="range" />
+      </label>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
