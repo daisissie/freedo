@@ -3,13 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>户型评分台</title>
+    <title>户型联动台</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f6f69'/%3E%3Cpath d='M12 34L32 16l20 18v14a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2z' fill='%23ffffff'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Serif+SC:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Serif+SC:wght@400;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -17,28 +15,47 @@
     <div class="bg-glow bg-glow-right"></div>
 
     <main class="app">
+      <!-- Left: controls -->
       <section class="panel controls-panel">
         <header class="panel-header">
           <p class="tag">Space Tuner</p>
           <h1>房间参数调节</h1>
-          <p class="subtitle">拖动滑块，实时观察模型变化、总分和建议分析。</p>
+          <p class="subtitle">拖动滑块并提交，实时生成平面布局。</p>
         </header>
 
         <div class="controls" id="controls"></div>
+
+        <div class="gh-sync">
+          <button class="sync-btn sync-btn--primary" id="syncGhBtn" type="button">Submit</button>
+          <button class="sync-btn" id="clearBtn" type="button">清零</button>
+          <span class="sync-status" id="syncGhStatus">未提交</span>
+        </div>
       </section>
 
+      <!-- Right: canvas + info -->
       <section class="panel model-panel">
-        <div class="model-wrap">
-          <div class="score-card">
-            <p class="score-label">整体分数</p>
-            <p class="score-value"><span id="totalScore">0</span><small>/100</small></p>
-            <p class="score-level" id="scoreLevel">评估中</p>
-          </div>
 
-          <div class="model-stage" id="modelStage"></div>
-
-          <article class="analysis" id="analysis"></article>
+        <!-- status bar -->
+        <div class="status-bar">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-title" id="totalScore">待提交</span>
+          <span class="status-sep">·</span>
+          <span class="status-detail" id="scoreLevel">请填写参数后点击 Submit</span>
+          <span class="status-meta" id="stateMeta"></span>
         </div>
+
+        <!-- canvas (dominant) -->
+        <div class="model-stage" id="modelStage">
+          <div class="model-status" id="modelStatus"></div>
+          <div class="model-tools">
+            <button type="button" class="model-reload-btn" id="reloadModelBtn" style="display:none">Reload</button>
+            <span class="model-meta" id="modelMetaText"></span>
+          </div>
+        </div>
+
+        <!-- analysis strip -->
+        <div class="analysis" id="analysis"></div>
+
       </section>
     </main>
 
@@ -46,12 +63,12 @@
       <label class="slider-row">
         <div class="slider-head">
           <span class="slider-name"></span>
-          <span class="slider-value"></span>
+          <input class="slider-number" type="number" />
         </div>
         <input class="slider-input" type="range" />
       </label>
     </template>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
   </body>
 </html>
